@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4B04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Source Files\Authentication">
+      <UniqueIdentifier>{F8D62E8B-418B-4ED7-A4B6-7835E3D25101}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Events and Chat">
+      <UniqueIdentifier>{93F7E6B5-A427-4A8C-9210-0EFB37A4F8A2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Files">
+      <UniqueIdentifier>{AA2C5B0B-4720-46C9-A59D-CCF4FEAF9D33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Transport">
+      <UniqueIdentifier>{B714E8DF-F7F6-4425-A55B-9B7F1425CC78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\JSON">
+      <UniqueIdentifier>{9CA79A3B-B26D-41CF-97B9-5E6B433924FC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Authentication\Retry protection">
+      <UniqueIdentifier>{C32A2B62-9480-4F6D-9C37-2ED7CEAF8D5D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Public API">
+      <UniqueIdentifier>{BC84311F-1C20-4DA4-933A-7D4E6B0CA701}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Internal">
+      <UniqueIdentifier>{90BFDDA9-5A5A-482A-9197-8DF4310B8436}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\authentication.cpp">
+      <Filter>Source Files\Authentication</Filter>
+    </ClCompile>
+    <ClCompile Include="src\http_transport.cpp">
+      <Filter>Source Files\Transport</Filter>
+    </ClCompile>
+    <ClCompile Include="src\json.cpp">
+      <Filter>Source Files\JSON</Filter>
+    </ClCompile>
+    <ClCompile Include="src\crypto.cpp">
+      <Filter>Source Files\Transport</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hwid.cpp">
+      <Filter>Source Files\Authentication</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lockout.cpp">
+      <Filter>Source Files\Authentication\Retry protection</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="authpro.h">
+      <Filter>Header Files\Public API</Filter>
+    </ClInclude>
+    <ClInclude Include="src\internal\crypto.h">
+      <Filter>Header Files\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\internal\http.h">
+      <Filter>Header Files\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="src\internal\json.h">
+      <Filter>Header Files\Internal</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
