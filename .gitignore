@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+*.vcxproj.user
+
+# Build output (only if you change OutDir to a folder inside the library)
+builds/
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.log
+*.iobj
+*.ipdb
