@@ -102,9 +102,10 @@ namespace AuthPro {
         void fetchstats();
         void logout();
 
-        // Background session check. on_revoked runs on the monitor thread once, only when the
-        // server rejects the session (ban, expiry, deletion, version change); network errors are
-        // retried. It must not touch response / user_data (they belong to the calling thread).
+        // Background session check. on_revoked runs on the monitor thread once, when the server
+        // rejects the session (ban, expiry, deletion, version change) or when no verified answer has
+        // arrived for 5 minutes (or 3 intervals, if longer); shorter network errors are retried.
+        // It must not touch response / user_data (they belong to the calling thread).
         void start_session_monitor(int interval_seconds = 45, std::function<void()> on_revoked = {});
         void stop_session_monitor();
         bool session_revoked() const;

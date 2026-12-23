@@ -487,12 +487,15 @@ void api::start_session_monitor(int interval_seconds, std::function<void()> on_r
         if (session_token_.empty() || app_id_.empty()) return;
     }
     const auto interval = std::chrono::seconds((std::clamp)(interval_seconds, 5, 86400));
+    // Blocking the server or tampering with its answers must not keep a session alive forever.
+    const auto offline_limit = (std::max)(interval * 3, std::chrono::seconds(300));
     const auto running = monitor_running_;
     const auto revoked = revoked_;
     running->store(true);
-    monitor_thread_ = std::thread([this, running, revoked, fields, interval, on_revoked = std::move(on_revoked)]() {
+    monitor_thread_ = std::thread([this, running, revoked, fields, interval, offline_limit, on_revoked = std::move(on_revoked)]() {
         auto wait = interval;
         auto backoff = std::chrono::seconds(5);
+        auto last_verified = std::chrono::steady_clock::now();
         while (running->load()) {
             for (auto left = std::chrono::duration_cast<std::chrono::milliseconds>(wait);
                  running->load() && left > std::chrono::milliseconds::zero(); left -= std::chrono::milliseconds(250)) {
@@ -508,9 +511,11 @@ void api::start_session_monitor(int interval_seconds, std::function<void()> on_r
             if (reply.status_code >= 200 && reply.status_code < 300) {
                 wait = interval;
                 backoff = std::chrono::seconds(5);
+                last_verified = std::chrono::steady_clock::now();
                 continue;
             }
-            if (IsRevokedStatus(reply.status_code)) {
+            if (IsRevokedStatus(reply.status_code) ||
+                std::chrono::steady_clock::now() - last_verified >= offline_limit) {
                 running->store(false);
                 revoked->store(true);
                 {

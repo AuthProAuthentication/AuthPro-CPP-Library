@@ -422,7 +422,8 @@ HttpResponse SendRequest(
         L"Content-Type: application/json\r\n"
         L"Accept: application/json\r\n";
     if (verify) {
-        headers += L"X-AuthPro-Nonce: " + std::wstring(nonce.begin(), nonce.end()) + L"\r\n";
+        headers += L"X-AuthPro-Nonce: " + std::wstring(nonce.begin(), nonce.end()) + L"\r\n"
+                   L"X-AuthPro-Signature-Version: 2\r\n";
     }
     if (!WinHttpSendRequest(
             request.get(),
@@ -462,7 +463,8 @@ HttpResponse SendRequest(
     }
     // Nothing from an unverified response is returned when a signing key is configured.
     if (verify && !VerifyResponseSignature(
-            options.signing_public_key_hex, nonce, timestamp, static_cast<long>(status_code), response.body, signature)) {
+            options.signing_public_key_hex, nonce, timestamp, static_cast<long>(status_code),
+            WideToUtf8(method), WideToUtf8(url.path), request_body, response.body, signature)) {
         failed.signature_invalid = true;
         return failed;
     }

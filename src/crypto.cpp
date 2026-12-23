@@ -156,13 +156,22 @@ std::string BuildSignedMessage(
     std::string_view nonce,
     std::string_view timestamp,
     long status_code,
+    std::string_view method,
+    std::string_view path,
+    std::string_view request_body,
     std::string_view body) {
-    std::string message = "AUTHPRO-SIG-V1\n";
+    std::string message = "AUTHPRO-SIG-V2\n";
     message.append(nonce);
     message.push_back('\n');
     message.append(timestamp);
     message.push_back('\n');
     message.append(std::to_string(status_code));
+    message.push_back('\n');
+    message.append(method);
+    message.push_back('\n');
+    message.append(path);
+    message.push_back('\n');
+    message.append(Sha256Hex(request_body));
     message.push_back('\n');
     message.append(Sha256Hex(body));
     return message;
@@ -222,6 +231,9 @@ bool VerifyResponseSignature(
     std::string_view nonce,
     std::string_view timestamp_header,
     long status_code,
+    std::string_view method,
+    std::string_view path,
+    std::string_view request_body,
     std::string_view body,
     std::string_view signature_header) {
     std::array<std::uint8_t, 64> key{};
@@ -234,7 +246,7 @@ bool VerifyResponseSignature(
     if (signature_header.size() != 128 || !IsLowerHex(signature_header)) return false;
     std::vector<std::uint8_t> signature;
     if (!HexDecode(signature_header, signature)) return false;
-    const std::string message = BuildSignedMessage(nonce, timestamp_header, status_code, body);
+    const std::string message = BuildSignedMessage(nonce, timestamp_header, status_code, method, path, request_body, body);
     return VerifyP256Signature(key, message, signature);
 }
 
