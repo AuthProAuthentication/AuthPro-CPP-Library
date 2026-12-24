@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AuthProLib.vcxproj" Id="4c8fbd1a-e26d-4b27-9158-4a248c7e786a" />
+</Solution>

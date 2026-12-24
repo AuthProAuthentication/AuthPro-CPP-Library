@@ -69,9 +69,11 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <OutDir>..\builds\Lib\$(Platform)\$(Configuration)\</OutDir>
-    <IntDir>..\builds\Lib\$(Platform)\$(Configuration)\</IntDir>
-    <TargetName>AuthPro</TargetName>
+    <!-- Build > Batch Build > Select All > Build fills builds\AuthPro\ with authpro.h and all four libraries; copy that folder into your project. -->
+    <OutDir>$(ProjectDir)builds\AuthPro\</OutDir>
+    <IntDir>$(ProjectDir)builds\obj\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>AuthPro_$(PlatformShortName)</TargetName>
+    <TargetName Condition="'$(Configuration)'=='Debug'">AuthPro_$(PlatformShortName)_debug</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -79,7 +81,9 @@
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>AUTHPRO_BUILDING_LIBRARY;WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- No debug info: keeps the libraries small, and there is no .pdb to copy or to warn about. -->
+      <DebugInformationFormat>None</DebugInformationFormat>
       <AdditionalOptions>/permissive- /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -99,4 +103,7 @@
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
+  <Target Name="CopyPublicHeader" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)authpro.h" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

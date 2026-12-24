@@ -9,6 +9,23 @@
 #include <thread>
 #include <vector>
 
+// Links the matching prebuilt library automatically: AuthPro_x64.lib, AuthPro_x64_debug.lib,
+// AuthPro_x86.lib or AuthPro_x86_debug.lib. Keep them in the same folder as this header and add that
+// folder to Linker > General > Additional Library Directories. Define AUTHPRO_NO_AUTOLINK to link one yourself.
+#if defined(_MSC_VER) && !defined(AUTHPRO_NO_AUTOLINK) && !defined(AUTHPRO_BUILDING_LIBRARY)
+#if defined(_M_X64) && defined(_DEBUG)
+#pragma comment(lib, "AuthPro_x64_debug.lib")
+#elif defined(_M_X64)
+#pragma comment(lib, "AuthPro_x64.lib")
+#elif defined(_M_IX86) && defined(_DEBUG)
+#pragma comment(lib, "AuthPro_x86_debug.lib")
+#elif defined(_M_IX86)
+#pragma comment(lib, "AuthPro_x86.lib")
+#else
+#error "The prebuilt AuthPro library is for x64 and x86 only."
+#endif
+#endif
+
 // AuthPro C++ library. Usage:
 //
 //   AuthPro::api AuthProApp(name, ownerid, version, url, public_key);
