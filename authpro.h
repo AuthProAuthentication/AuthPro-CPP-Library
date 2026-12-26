@@ -42,7 +42,7 @@
 //   ownerid    - Owner ID: the account that created the application. Invited developers use the
 //                same value, not their own User ID.
 //   version    - Version; must match the dashboard when "Require version match" is on.
-//   url        - URL of the AuthPro server, e.g. "https://auth.example.com".
+//   url        - URL of the AuthPro server: "https://authpro.cc".
 //   public_key - Public key. Every server response is verified against it, so a fake server
 //                cannot answer "logged in". Required: init() fails without it unless
 //                AUTHPRO_ALLOW_INSECURE_LOCALHOST is defined.
@@ -139,7 +139,7 @@ namespace AuthPro {
         class subscriptions_class {
         public:
             std::string name;    // the level, e.g. "default" or "premium" (set on the license key)
-            std::string expiry;  // local time "YYYY-MM-DD HH:MM:SS", or "Lifetime"
+            std::string expiry;  // local time "DD-MM-YYYY HH:MM:SS", or "Lifetime"
             bool active{ true }; // enabled and unexpired at login (an account may list expired levels)
         };
 

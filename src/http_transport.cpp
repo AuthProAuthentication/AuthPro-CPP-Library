@@ -266,8 +266,8 @@ std::string FormatUtcAsLocal(const std::string& utc_value) {
 
     wchar_t buffer[128]{};
     const int length = swprintf_s(
-        buffer, std::size(buffer), L"%04d-%02d-%02d %02d:%02d:%02d",
-        local.wYear, local.wMonth, local.wDay, local.wHour, local.wMinute, local.wSecond);
+        buffer, std::size(buffer), L"%02d-%02d-%04d %02d:%02d:%02d",
+        local.wDay, local.wMonth, local.wYear, local.wHour, local.wMinute, local.wSecond);
     if (length <= 0) {
         return {};
     }
@@ -276,9 +276,9 @@ std::string FormatUtcAsLocal(const std::string& utc_value) {
 
 namespace {
 
-// Reads the whole body (capped at 21 MiB: a 20 MiB file download plus headroom). Returns false on read failure or oversize.
+// Reads the whole body (capped at 51 MiB: the server's 50 MiB per-file ceiling plus headroom). Returns false on read failure or oversize.
 bool ReadResponse(HINTERNET request, std::string& response) {
-    constexpr size_t maximum_response_size = 21u * 1024u * 1024u;
+    constexpr size_t maximum_response_size = 51u * 1024u * 1024u;
     std::vector<char> buffer(64u * 1024u);
     for (;;) {
         DWORD available = 0;

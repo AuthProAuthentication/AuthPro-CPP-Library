@@ -12,12 +12,6 @@
     <Filter Include="Source Files\Authentication">
       <UniqueIdentifier>{F8D62E8B-418B-4ED7-A4B6-7835E3D25101}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\Events and Chat">
-      <UniqueIdentifier>{93F7E6B5-A427-4A8C-9210-0EFB37A4F8A2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Files">
-      <UniqueIdentifier>{AA2C5B0B-4720-46C9-A59D-CCF4FEAF9D33}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\Transport">
       <UniqueIdentifier>{B714E8DF-F7F6-4425-A55B-9B7F1425CC78}</UniqueIdentifier>
     </Filter>
