@@ -6,7 +6,6 @@
 
 #include <algorithm>
 #include <array>
-#include <atomic>
 #include <cwchar>
 #include <iterator>
 #include <stdexcept>
@@ -18,8 +17,6 @@
 namespace authpro::detail {
 
 namespace {
-
-std::atomic<bool> insecure_localhost_allowed{ false };
 
 // Close WinHTTP handles on every return and exception path.
 class WinHttpHandle {
@@ -52,15 +49,6 @@ std::wstring ToLowerAscii(std::wstring value) {
     return value;
 }
 
-}
-
-// Called from the header-only hook that authpro.h emits when AUTHPRO_ALLOW_INSECURE_LOCALHOST is defined.
-void EnableInsecureLocalhostForDevelopment() noexcept {
-    insecure_localhost_allowed.store(true);
-}
-
-bool InsecureLocalhostAllowed() noexcept {
-    return insecure_localhost_allowed.load();
 }
 
 std::string WideToUtf8(const std::wstring& value) {
@@ -119,16 +107,10 @@ std::string UrlEncodeComponent(const std::string& value) {
     return output;
 }
 
-bool IsLoopbackHost(const std::wstring& host) {
-    const std::wstring lower = ToLowerAscii(host);
-    return lower == L"localhost" || lower == L"127.0.0.1" || lower == L"::1" || lower == L"[::1]";
-}
-
 // Parse and validate the base URL before credentials or project data are sent.
 bool ParseUrl(
     const std::string& server_url,
     const std::string& api_path,
-    bool allow_insecure_loopback,
     UrlParts& result) {
     if (server_url.empty() || server_url.find_first_of(" \t\r\n\\") != std::string::npos) {
         return false;
@@ -182,8 +164,7 @@ bool ParseUrl(
     if (result.host.empty() || result.secure != (scheme_value == L"https")) {
         return false;
     }
-    // Plain HTTP only for loopback, and only in builds that define AUTHPRO_ALLOW_INSECURE_LOCALHOST.
-    if (!result.secure && (!allow_insecure_loopback || !IsLoopbackHost(result.host))) {
+    if (!result.secure) {
         return false;
     }
 
@@ -358,7 +339,7 @@ HttpResponse SendRequest(
     try {
     HttpResponse failed;
     UrlParts url;
-    if (!ParseUrl(server_url, api_path, InsecureLocalhostAllowed(), url) ||
+    if (!ParseUrl(server_url, api_path, url) ||
         request_body.size() > 1u * 1024u * 1024u ||
         options.timeout < std::chrono::seconds(1) || options.timeout > std::chrono::seconds(120)) {
         return failed;

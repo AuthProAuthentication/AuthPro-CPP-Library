@@ -44,23 +44,12 @@
 //   version    - Version; must match the dashboard when "Require version match" is on.
 //   url        - URL of the AuthPro server: "https://authpro.cc".
 //   public_key - Public key. Every server response is verified against it, so a fake server
-//                cannot answer "logged in". Required: init() fails without it unless
-//                AUTHPRO_ALLOW_INSECURE_LOCALHOST is defined.
+//                cannot answer "logged in". Required: init() fails without it.
 //
-// HTTPS is required. Plain http://localhost is accepted only when the application defines
-// AUTHPRO_ALLOW_INSECURE_LOCALHOST before including this header (development builds only).
+// HTTPS is required.
 
 namespace authpro::detail {
     struct HttpResponse;
-    void EnableInsecureLocalhostForDevelopment() noexcept;
-#ifdef AUTHPRO_ALLOW_INSECURE_LOCALHOST
-    namespace {
-        struct InsecureLocalhostHook {
-            InsecureLocalhostHook() noexcept { EnableInsecureLocalhostForDevelopment(); }
-        };
-        const InsecureLocalhostHook insecure_localhost_hook{};
-    }
-#endif
 }
 
 namespace AuthPro {

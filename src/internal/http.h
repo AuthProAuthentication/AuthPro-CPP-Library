@@ -34,18 +34,10 @@ struct RequestOptions {
     std::string signing_public_key_hex;
 };
 
-// True when a translation unit of the application defined AUTHPRO_ALLOW_INSECURE_LOCALHOST.
-bool InsecureLocalhostAllowed() noexcept;
-
-// Case-insensitive loopback host check: localhost, 127.0.0.1, ::1 and [::1].
-bool IsLoopbackHost(const std::wstring& host);
-
-// Parses and validates the base URL. Plain HTTP is accepted only for loopback hosts and only
-// when allow_insecure_loopback is true. Returns false on rejection.
+// Parses and validates the base URL; only HTTPS is accepted. Returns false on rejection.
 bool ParseUrl(
     const std::string& server_url,
     const std::string& api_path,
-    bool allow_insecure_loopback,
     UrlParts& result);
 
 // Never throws. Redirects are disabled; any transport, size or signature failure yields

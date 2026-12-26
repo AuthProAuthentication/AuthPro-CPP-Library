@@ -185,12 +185,12 @@ void api::init() {
     try {
         app_id_.clear();
         app_data = appdata{};
-        if (public_key.empty() && !detail::InsecureLocalhostAllowed()) {
+        if (public_key.empty()) {
             fail("A public key is required (dashboard > Settings > Application credentials)");
             return;
         }
-        if (detail::UrlParts parts; !detail::ParseUrl(url, "", detail::InsecureLocalhostAllowed(), parts)) {
-            fail("url must start with https:// (plain http://localhost needs a Debug build of the example)");
+        if (detail::UrlParts parts; !detail::ParseUrl(url, "", parts)) {
+            fail("url must start with https://");
             return;
         }
         try {
